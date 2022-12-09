@@ -9,3 +9,8 @@ RockPaperScissors is our top level module which codes all the logic of the game.
 
 ProjectSeven.v
 
+ProjectSeven is a seven segment decoder for result which has a 2 bit input called i which is whatever value we send in through result and gives a 7 bit output called o which has that will display on the fpga to give you the player number that won the round or 0 for a tie. Inside the always block is a case statement for i which assigns o the value needed based on the value of i and has a default statement setting o to the max value for 7 bits. This seven segment is almost like the ones we used in the labs just with i being 2 bits in this case.
+
+ScoreSeven.v
+
+ScoreSeven is also a seven segment decoder but for the scores of each player, it receives a 4 bit input called i that represents the score of the player that is sent in and has a seven bit output called o that allows for display of the score on the fpga. In the always block we convert i using a case statement for i and we do this for the numbers 0-9 as we do not want to display anything other than numbers. o will be set to the value that will display the number that the 4 bit i is but in 7 bits. the default is setting o equal to the max 7 bit value. This seven segment is also almost like our labs but we got rid of all the letter and only stuck to numbers for our projects output.
