@@ -1,0 +1,11 @@
+In total we used three different verilog files in order to have a working Rock Paper Scissors game that displayed.
+
+
+RockPaperScissors.v
+
+RockPaperScissors is our top level module which codes all the logic of the game. This function uses inputs rock1, rock2, paper1, paper2, scissor1, and scissors2 with those being the three options for the game and the number being the player that option goes to. We also have inputs of rst and rst2 these inputs are used differently. When rst is 0 it allows the game to run and then when you make it positive by pressing the button that is assigned to rst the game will work and all the results will show. We were not able to get rst2 to consistently work but the idea behind rst2 would be that it be set to a button that when pressed resets the entire game. Our outputs are score1 and score2 which keeps track of players one and two score. We also have p1_score and p2_score which is what is the result of putting score1 and score2 through a seven segment decoder which allows the scores to be displayed on the fgpa boards. Finally we have an output called result that is a reg being used inside the always loop to get the player that wins and store which player in that result. Then the output of sending result through its own seven segment is put into an output called d which is how we display the winner of each round. Inside the always loop we use the inputs of rock1, rock2, paper1, paper2, scissor1, and scissors2 in if statements to check all possible wins for player one and player two. In the if statements result is set to the player that wins(1 representing player 1 and 2 representing player 2), the score for the winning player is set equal to that players score plus 1, while the other players score is just set back equal to itself. Doing that for all possible winning scenarios for both players, an else statement is also needed which is how we can tell if the game is a tie, in this else statement result is set to 0, and score1 and score2 are set equal to themselves signifying the scores have not change. The final if statement needed say if score1 or score2 is equal to 10 you set both score1 and score2 back to zero since this game is going to 10. We instantiated our other classes outside the always block after this before this module came to an end.
+
+
+
+ProjectSeven.v
+
